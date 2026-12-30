@@ -30,6 +30,14 @@ struct WeatherProvider: AppIntentTimelineProvider {
         return Timeline(entries: [entry], policy: .after(next))
     }
 
+    func recommendations() -> [AppIntentRecommendation<SelectCityIntent>] {
+        City.presets.map { city in
+            let intent = SelectCityIntent()
+            intent.city = CityEntity(id: city.id)
+            return AppIntentRecommendation(intent: intent, description: city.nameFa)
+        }
+    }
+
     private func entry(for city: City) async -> WeatherEntry {
         do {
             let snapshot = try await OpenMeteo.fetch(city: city)
