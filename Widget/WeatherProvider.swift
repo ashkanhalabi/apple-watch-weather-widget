@@ -1,3 +1,5 @@
+import AppIntents
+import Foundation
 import WidgetKit
 
 struct WeatherEntry: TimelineEntry {
@@ -6,6 +8,9 @@ struct WeatherEntry: TimelineEntry {
 }
 
 struct WeatherProvider: AppIntentTimelineProvider {
+    typealias Intent = SelectCityIntent
+    typealias Entry = WeatherEntry
+
     func placeholder(in context: Context) -> WeatherEntry {
         WeatherEntry(date: Date(), snapshot: .placeholder())
     }
