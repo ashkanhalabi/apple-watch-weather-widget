@@ -92,8 +92,6 @@ schemes:
     build:
       targets:
         WeatherWidget: all
-        WeatherWatch: all
-        WeatherComplications: all
     run:
       config: Debug
     archive:
