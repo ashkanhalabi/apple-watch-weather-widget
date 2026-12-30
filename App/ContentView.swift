@@ -30,8 +30,10 @@ struct ContentView: View {
         if let snapshot {
             HeroCard(snapshot: snapshot)
                 .padding(18)
-                .background(HeroBackground(kind: snapshot.kind),
-                            in: RoundedRectangle(cornerRadius: 28, style: .continuous))
+                .background {
+                    HeroBackground(kind: snapshot.kind)
+                        .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
+                }
                 .overlay(alignment: .bottomLeading) {
                     if snapshot.isPlaceholder {
                         Text("داده‌ی نمونه — اتصال برقرار نشد")
