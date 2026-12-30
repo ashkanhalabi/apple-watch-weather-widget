@@ -20,7 +20,7 @@ jobs:
 
       - name: Build (unsigned)
         run: |
-          set -o pipefail
+          set +e
           xcodebuild \
             -project WeatherWidget.xcodeproj \
             -scheme WeatherWidget \
@@ -30,8 +30,12 @@ jobs:
             -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
-            build 2>&1 | tee build.log
-          echo "xcodebuild exit: ${PIPESTATUS[0]}"
+            build > build.log 2>&1
+          STATUS=$?
+          echo "xcodebuild exit: $STATUS"
+          grep -E 'error:|warning: .*error|BUILD FAILED|fatal error' build.log | head -n 60 | while IFS= read -r line; do echo "::error::$line"; done
+          tail -n 40 build.log
+          exit $STATUS
 
       - name: Upload build log
         if: always()
