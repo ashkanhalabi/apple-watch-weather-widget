@@ -12,8 +12,10 @@ struct WatchContentView: View {
                 if let snapshot {
                     HeroCard(snapshot: snapshot, compact: true)
                         .padding(12)
-                        .background(HeroBackground(kind: snapshot.kind),
-                                    in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+                        .background {
+                        HeroBackground(kind: snapshot.kind)
+                            .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+                    }
 
                     let aqi = MetricStatus.aqi(snapshot.aqi ?? 0)
                     let uv = MetricStatus.uv(snapshot.uvIndex ?? 0)
