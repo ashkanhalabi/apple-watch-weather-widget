@@ -20,12 +20,14 @@ struct WeatherWidgetView: View {
                 DottedText(text: tempText, height: 16)
             }
             .containerBackground(for: .widget) { HeroBackground(kind: snapshot.kind) }
+        #if os(watchOS)
         case .accessoryCorner:
             DottedText(text: tempText, height: 24)
                 .widgetLabel {
                     Text("\(snapshot.city.nameFa) ↑\(Int(snapshot.maxTemp.rounded()))° ↓\(Int(snapshot.minTemp.rounded()))°")
                 }
                 .containerBackground(for: .widget) { HeroBackground(kind: snapshot.kind) }
+        #endif
         default: // accessoryRectangular — کارت اصلی و Smart Stack
             HeroCard(snapshot: snapshot, compact: true)
                 .containerBackground(for: .widget) { HeroBackground(kind: snapshot.kind) }
@@ -52,7 +54,11 @@ struct WeatherWidget: Widget {
         }
         .configurationDisplayName("آب‌وهوا")
         .description("دمای نقطه‌ای، وضعیت و روند ساعتی شهر انتخابی.")
+        #if os(watchOS)
         .supportedFamilies([.accessoryRectangular, .accessoryCircular, .accessoryCorner, .accessoryInline])
+        #else
+        .supportedFamilies([.accessoryRectangular, .accessoryCircular, .accessoryInline])
+        #endif
     }
 }
 
