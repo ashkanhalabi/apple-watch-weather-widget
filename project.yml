@@ -20,8 +20,8 @@ targets:
     sources:
       - App
       - Shared
-    resources:
-      - Assets.xcassets
+      - path: Assets.xcassets
+        buildPhase: resources
     dependencies:
       - target: WeatherWatch
         embed: true
@@ -52,8 +52,8 @@ targets:
     sources:
       - WatchApp
       - Shared
-    resources:
-      - Assets.xcassets
+      - path: Assets.xcassets
+        buildPhase: resources
     dependencies:
       - target: WeatherComplications
         embed: true
